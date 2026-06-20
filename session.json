@@ -1,0 +1,95 @@
+{
+  "id": "3bd37457-9b2d-464d-aaf0-b45ca3394fb4",
+  "waNumber": "6281399101200",
+  "flowStep": "menu_selection",
+  "product": null,
+  "kota": null,
+  "lastMessageAt": "2026-04-03T00:34:52.343Z",
+  "dataCollected": {},
+  "conversationHistory": [
+    {
+      "role": "assistant",
+      "content": "Mohon maaf, terjadi kendala teknis. Silakan coba beberapa saat lagi atau hubungi admin kami."
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Mohon maaf, terjadi kendala teknis. Silakan coba beberapa saat lagi atau hubungi admin kami."
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Mohon maaf, terjadi kendala teknis. Silakan coba beberapa saat lagi atau hubungi admin kami."
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa'alaikumussalam warahmatullahi wabarakatuh,\n\nHalo Ukhti/Antum! Saya asisten Elang Property Indonesia, perusahaan pembiayaan kredit syariah terbesar di Indonesia.\n\nSilakan pilih menu berikut:\n\n1️⃣ Mengajukan Kredit Syariah\n2️⃣ Ketahui Skema & Konsep Syariah\n3️⃣ Konsultasi / Tanya Lainnya\n\nKetik nomornya yaa~"
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa'alaikumussalam warahmatullahi wabarakatuh!\n\nHalo halo~ 😄\n\nAda yang bisa saya bantu nih:\n\n1️⃣ Ajukan Kredit Syariah\n2️⃣ Tanya tentang Konsep Syariah\n3️⃣ Konsultasi Lainnya\n\nSilakan ketik angka yaa!"
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa'alaikumussalam warahmatullahi wabarakatuh! 😊\n\nHalo jugaa~\n\nSaya dari Elang Property Indonesia siap membantu Bapak/Ibu hari ini. Mau tanya-tanya tentang kredit syariah atau ada yang ingin diajukan?\n\nSilakan boleh langsung cerita kebutuhan Bapak/Ibu yaa 🙌"
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa'alaikumussalam warahmatullahi wabarakatuh! 🙏\n\nHalo halo~ Senang bisa相识 Bapak/Ibu! 😊\n\nSaya asisten Elang Property Indonesia, perusahaan pembiayaan kredit syariah untuk motor, mobil, rumah, dan tanah.\n\nSilakan pilih salah satu:\n\n**1️⃣ Ajukan Kredit Syariah**\n**2️⃣ Ketahui Skema & Konsep Syariah**\n**3️⃣ Konsultasi / Tanya Lainnya**\n\nKetik angkanya yaa~ 🙌"
+    },
+    {
+      "role": "user",
+      "content": "Halo"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa'alaikumussalam warahmatullahi wabarakatuh! 🙏\n\nHalo halo~ Senang bertemu Bapak/Ibu! 😊\n\nSaya asisten Elang Property Indonesia, siap membantu urusan pembiayaan kredit syariah.\n\nSilakan ketik:\n\n**1** untuk Ajukan Kredit\n**2** untuk Tanya Konsep Syariah\n**3** untuk Konsultasi Lainnya\n\nAtau langsung ceritakan kebutuhan Bapak/Ibu aja yaa~ 🙌"
+    },
+    {
+      "role": "user",
+      "content": "Aku mau kredit mobil"
+    },
+    {
+      "role": "assistant",
+      "content": "Baik Pak/Ibu! 🙌\n\nSebelum kami arahkan ke produk yang tersedia, boleh tahu domisili saat ini di kota atau kabupaten mana ya? Supaya kami bisa bantu proses pengajuannya~ 😊"
+    },
+    {
+      "role": "user",
+      "content": "Bandung"
+    },
+    {
+      "role": "assistant",
+      "content": "Terima kasih Pak/Ibu! Bandung termasuk wilayah yang kami layani ✅\n\nBerikut produk pembiayaan yang tersedia di kota Bandung:\n\n**1️⃣ Motor Baru** (Honda, Yamaha, Vespa)\n**2️⃣ Mobil Bekas**\n**3️⃣ Mobil Baru**\n**4️⃣ Rumah / Ruko**\n\nSilakan ketik angka yang ingin Bapak/Ibu pilih yaa~ 🙌"
+    },
+    {
+      "role": "user",
+      "content": "Mobil bekas"
+    },
+    {
+      "role": "assistant",
+      "content": "Baik Pak/Ibu! 😊\n\nUntuk pengajuan mobil bekas, ada beberapa informasi yang perlu kami tanyakan yaa:\n\n**Apakah Bapak/Ibu sudah memiliki unit mobil yang diminati dan sudah ditawar sebelumnya?**"
+    }
+  ]
+}

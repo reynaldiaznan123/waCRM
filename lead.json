@@ -1,0 +1,22 @@
+{
+  "id": "fb00b364-ac82-4e64-a629-44f904384a15",
+  "waNumber": "6281399101200",
+  "nama": null,
+  "kota": null,
+  "pekerjaan": null,
+  "kategoriKerja": null,
+  "penghasilanRange": null,
+  "sumberLead": null,
+  "produk": null,
+  "statusProses": "new_inbound",
+  "statusHasil": null,
+  "simulasiData": null,
+  "isPotensial": null,
+  "catatan": "Auto-created pada pesan pertama",
+  "handoffAdmin": null,
+  "produkTambahan": null,
+  "detailUnit": null,
+  "screeningData": null,
+  "createdAt": "2026-04-08T04:48:37.980Z",
+  "updatedAt": "2026-04-08T10:02:53.755Z"
+}

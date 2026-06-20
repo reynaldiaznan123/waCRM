@@ -1,0 +1,3 @@
+Model: kilo-auto/free
+Status: 200
+Response: {"id":"gen-1775629546-8mKBTJn4iICggrkt3Z6G","object":"chat.completion","created":1775629546,"model":"minimax/minimax-m2.5:free","provider":"Minimax","system_fingerprint":null,"choices":[{"index":0,"logprobs":null,"finish_reason":"length","native_finish_reason":"length","message":{"role":"assistant","content":null,"refusal":null,"reasoning":"The user greeted me with \"Halo\" which is Indonesian/Malay for \"Hello\". I should respond in a friendly, helpful manner. Since they greeted me in Indonesia...

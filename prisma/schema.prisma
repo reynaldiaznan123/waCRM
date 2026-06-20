@@ -1,0 +1,172 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// === ENUMS (from SOP Sections 5, 6, 7) ===
+
+enum KategoriKerja {
+  asn
+  bumn
+  karyawan_tetap
+  wirausaha
+  profesional
+  pensiunan
+  lainnya
+}
+
+enum SumberLead {
+  fb_ig_ads
+  tiktok
+  website
+  kenalan
+  lainnya
+}
+
+enum Produk {
+  motor_baru
+  motor_listrik
+  mobil_bekas
+  mobil_baru
+  rumah_ruko
+  tanah
+}
+
+// Operational Status (SOP Section 7.1)
+enum StatusProses {
+  new_inbound
+  bot_greeted
+  region_check
+  region_uncovered
+  region_ok
+  product_selected
+  unit_search
+  qualification_check
+  unqualified
+  qualified
+  simulation_sent
+  price_discuss
+  requirements_sent
+  data_collection
+  handoff_admin
+  need_human_agent
+  closed
+}
+
+// Result/Analytics Status (SOP Section 7.2)
+enum StatusHasil {
+  won
+  lost_price
+  lost_requirements
+  lost_uncovered_area
+  lost_unqualified
+  lost_no_unit
+  family_discuss
+  ghosted_after_bot
+  ghosted_after_price
+  ghosted_after_requirements
+  lost_motor_listrik_pending
+  ghosted_no_reason
+}
+
+enum PenghasilanRange {
+  dibawah_3jt
+  tiga_sampai_5jt
+  lima_sampai_10jt
+  diatas_10jt
+}
+
+// === MODELS ===
+
+model Lead {
+  id               String           @id @default(uuid())
+  waNumber         String           @unique @map("wa_number")
+  nama             String?
+  kota             String?
+  pekerjaan        String?
+  kategoriKerja    KategoriKerja?   @map("kategori_kerja")
+  penghasilanRange PenghasilanRange? @map("penghasilan_range")
+  sumberLead       SumberLead?      @map("sumber_lead")
+  produk           Produk?
+  statusProses     StatusProses?    @map("status_proses")
+  statusHasil      StatusHasil?     @map("status_hasil")
+  simulasiData     Json?            @map("simulasi_data")
+  isPotensial      Boolean?         @map("is_potensial")
+  catatan          String?
+  handoffAdmin     String?          @map("handoff_admin")
+  produkTambahan   String?          @map("produk_tambahan")
+  detailUnit       Json?            @map("detail_unit")
+
+  // Screening data for motor
+  screeningData    Json?            @map("screening_data")
+
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  @@map("leads")
+}
+
+// Session State (SOP Section 9.3) — enhanced with persistent history
+model SessionState {
+  id                    String   @id @default(uuid())
+  waNumber              String   @unique @map("wa_number")
+  flowStep              String   @map("flow_step")
+  product               String?
+  kota                  String?
+  lastMessageAt         DateTime @default(now()) @map("last_message_at")
+  dataCollected         Json?    @map("data_collected")
+  conversationHistory   Json?    @map("conversation_history") // Persistent AI history
+
+  @@map("session_state")
+}
+
+// Wilayah Coverage (SOP Section 9.4)
+model CoverageArea {
+  id            Int      @id @default(autoincrement())
+  kota          String   @unique
+  provinsi      String
+  motorBaru     Boolean  @default(false) @map("motor_baru")
+  motorListrik  Boolean  @default(false) @map("motor_listrik")
+  mobilBekas    Boolean  @default(false) @map("mobil_bekas")
+  mobilBaru     Boolean  @default(false) @map("mobil_baru")
+  rumahRuko     Boolean  @default(false) @map("rumah_ruko")
+  tanah         Boolean  @default(false) @map("tanah")
+  adminWa       String?  @map("admin_wa")
+  adminNama     String?  @map("admin_nama")
+
+  @@map("wilayah_coverage")
+}
+
+// Conversation Log — audit trail for every message (no FK to leads, logged independently)
+model ConversationLog {
+  id        String   @id @default(uuid())
+  waNumber  String   @map("wa_number")
+  direction String   // 'inbound' or 'outbound'
+  message   String
+  messageType String @default("text") @map("message_type")
+  metadata  Json?    // interactive data, action data, etc.
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([waNumber, createdAt])
+  @@map("conversation_logs")
+}
+
+// Product Knowledge Base (Data-Driven RAG Context)
+model ProductSOP {
+  id          Int      @id @default(autoincrement())
+  productKey  String   @unique @map("product_key") // e.g. 'motor_baru', 'mobil_bekas'
+  title       String   // e.g. 'MOTOR BARU (Honda, Yamaha)'
+  content     String   // The text of the SOP rules
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("product_sops")
+}
+
